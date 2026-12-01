@@ -11,6 +11,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--paper:#e9e5dc;--blue:#164e87} *{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--blue);font-family:'Bricolage Grotesque',sans-serif} button,input{font:inherit;color:inherit} main{max-width:1000px;margin:auto;padding:32px 24px} header img{display:block;width:100%;height:auto} .player{margin-top:16px;padding:24px 20px} h1{font-size:28px;font-weight:500;line-height:1.1;margin:0 0 5px} .subtitle{font-size:14px;margin:0 0 22px} .controls{display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 16px;align-items:center} button{border:0;cursor:pointer;background:transparent;padding:0} .play{width:56px;height:56px;border-radius:50%;background:var(--blue);color:white;display:grid;place-items:center} .play svg{width:26px;height:26px;display:block} .wave{position:relative;height:56px;display:flex;align-items:center;min-width:0} .wave svg{display:block;width:100%;height:50px} .wave input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer} .wave:focus-within{outline:2px solid var(--blue);outline-offset:4px;border-radius:3px} .timeline{grid-column:2;min-width:0} .seek{width:100%;margin:0;accent-color:var(--blue);height:16px;cursor:pointer} .times{display:flex;justify-content:space-between;font-size:12px;font-variant-numeric:tabular-nums} .bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid #c9c6bf;margin-top:22px;padding-top:14px;font-size:14px} a{color:inherit;text-underline-offset:4px} .volume{display:flex;align-items:center;gap:8px} .volume button{display:grid;place-items:center;width:32px;height:32px} .volume svg{width:22px;height:22px} .volume input{width:76px;accent-color:var(--blue)} button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:4px} .status{font-size:13px;margin:12px 0 0} [hidden]{display:none!important} @media(max-width:600px){main{padding:0 0 16px}.player{margin:12px 12px 0;padding:16px 8px}.controls{gap:4px 12px;grid-template-columns:56px minmax(0,1fr)}h1{font-size:26px}.volume input{width:52px}} 
+
+.tracklist{margin:8px 20px 24px;border-top:1px solid #c9c6bf;padding-top:16px}.tracklist h2{font-size:19px;font-weight:500;margin:0 0 10px}.tracklist ol{list-style:none;padding:0;margin:0;counter-reset:track}.tracklist li{counter-increment:track;display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;align-items:baseline;padding:4px 0;font-size:14px;line-height:1.35}.tracklist li::before{content:counter(track,decimal-leading-zero);font-size:11px;opacity:.65;font-variant-numeric:tabular-nums}.tracklist .artist{font-weight:500}.tracklist .song{font-weight:400}@media(max-width:600px){.tracklist{margin:8px 20px 20px}.tracklist li{font-size:13px;grid-template-columns:20px minmax(0,1fr);gap:6px}}
 </style>
 </head>
 <body><main>
@@ -27,7 +29,33 @@
 <p id="status" class="status" role="status" hidden></p>
 <div class="bottom"><a href="https://www.deezer.com/playlist/16026666963" target="_blank" rel="noopener noreferrer">Listen on Deezer ↗</a><div class="volume"><button id="mute" type="button" aria-label="Mute"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9z"/><path id="volumeIcon" d="M16 9a5 5 0 0 1 0 6M19 6a9 9 0 0 1 0 12"/></svg></button><input id="volume" type="range" min="0" max="1" step="0.01" value="1" aria-label="Volume"></div></div>
 </div>
-</section></main>
+</section>
+<section class="tracklist" aria-labelledby="track-heading">
+<h2 id="track-heading">Tracklist <span style="font-size:13px;font-weight:400;opacity:.7">· 20 tracks</span></h2>
+<ol>
+<li><span><span class="artist">Portishead</span> <span class="song">– Roads</span></span></li>
+<li><span><span class="artist">Leonard Cohen</span> <span class="song">– Famous Blue Raincoat</span></span></li>
+<li><span><span class="artist">Julee Cruise</span> <span class="song">– Falling (Twin Peaks Soundtrack)</span></span></li>
+<li><span><span class="artist">Kassi Valazza</span> <span class="song">– Time Is Round</span></span></li>
+<li><span><span class="artist">Shannon Lay</span> <span class="song">– Other Ways</span></span></li>
+<li><span><span class="artist">Daniel Norgren</span> <span class="song">– As Long as We Last</span></span></li>
+<li><span><span class="artist">Celeste</span> <span class="song">– Keep Smiling</span></span></li>
+<li><span><span class="artist">Henry Morris</span> <span class="song">– Dirty Magazine</span></span></li>
+<li><span><span class="artist">Suki Waterhouse</span> <span class="song">– Good Looking</span></span></li>
+<li><span><span class="artist">Corbon Amodio</span> <span class="song">– baby~</span></span></li>
+<li><span><span class="artist">Sven Wunder</span> <span class="song">– Setting Off</span></span></li>
+<li><span><span class="artist">Beverly Glenn-Copeland</span> <span class="song">– Old (New) Melody (Ana Roxanne Remix)</span></span></li>
+<li><span><span class="artist">Annahstasia</span> <span class="song">– While You Were Sleeping</span></span></li>
+<li><span><span class="artist">Elysian Spring</span> <span class="song">– Blue Sands</span></span></li>
+<li><span><span class="artist">Rhye</span> <span class="song">– Open</span></span></li>
+<li><span><span class="artist">Flea</span> <span class="song">– Thinkin Bout You</span></span></li>
+<li><span><span class="artist">The xx</span> <span class="song">– Infinity</span></span></li>
+<li><span><span class="artist">Beth Gibbons</span> <span class="song">– Sunday Morning</span></span></li>
+<li><span><span class="artist">Mojave 3</span> <span class="song">– Love Songs on the Radio</span></span></li>
+<li><span><span class="artist">Dolly Parton</span> <span class="song">– I Will Always Love You</span></span></li>
+</ol>
+</section>
+</main>
 <script>
 (()=>{
 const $=id=>document.getElementById(id),audio=$('audio'),play=$('play'),seek=$('seek'),waveSeek=$('waveSeek'),volume=$('volume'),mute=$('mute'),status=$('status');

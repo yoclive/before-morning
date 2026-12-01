@@ -4,27 +4,45 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#e9e5dc">
-<meta name="description" content="Before Morning — the 20th edition. A playlist on Deezer.">
+<meta name="description" content="Before Morning — the 20th edition. A continuous music mix.">
 <title>Before Morning — the 20th edition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-* { box-sizing: border-box; }
-body { margin: 0; background: #e9e5dc; color: #184777; font-family: Georgia, serif; }
-main { max-width: 1000px; margin: 0 auto; padding: 32px 24px; }
-header img { display: block; width: 100%; height: auto; }
-.player { margin-top: 16px; overflow: hidden; border-radius: 10px; background: #191919; }
-iframe { display: block; width: 100%; height: 350px; border: 0; }
-footer { text-align: center; padding: 20px 0; font-size: 14px; }
-a { color: inherit; text-underline-offset: 4px; }
-@media (max-width: 600px) { main { padding: 0 0 16px; } .player { margin: 12px 12px 0; } }
+:root{--paper:#e9e5dc;--blue:#164e87} *{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--blue);font-family:'Bricolage Grotesque',sans-serif} button,input{font:inherit;color:inherit} main{max-width:1000px;margin:auto;padding:32px 24px} header img{display:block;width:100%;height:auto} .player{margin-top:16px;padding:24px 20px} h1{font-size:28px;font-weight:500;line-height:1.1;margin:0 0 5px} .subtitle{font-size:14px;margin:0 0 22px} .controls{display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 16px;align-items:center} button{border:0;cursor:pointer;background:transparent;padding:0} .play{width:56px;height:56px;border-radius:50%;background:var(--blue);color:white;display:grid;place-items:center} .play svg{width:26px;height:26px;display:block} .wave{position:relative;height:56px;display:flex;align-items:center;min-width:0} .wave svg{display:block;width:100%;height:50px} .wave input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer} .wave:focus-within{outline:2px solid var(--blue);outline-offset:4px;border-radius:3px} .timeline{grid-column:2;min-width:0} .seek{width:100%;margin:0;accent-color:var(--blue);height:16px;cursor:pointer} .times{display:flex;justify-content:space-between;font-size:12px;font-variant-numeric:tabular-nums} .bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid #c9c6bf;margin-top:22px;padding-top:14px;font-size:14px} a{color:inherit;text-underline-offset:4px} .volume{display:flex;align-items:center;gap:8px} .volume button{display:grid;place-items:center;width:32px;height:32px} .volume svg{width:22px;height:22px} .volume input{width:76px;accent-color:var(--blue)} button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:4px} .status{font-size:13px;margin:12px 0 0} [hidden]{display:none!important} @media(max-width:600px){main{padding:0 0 16px}.player{margin:12px 12px 0;padding:16px 8px}.controls{gap:4px 12px;grid-template-columns:56px minmax(0,1fr)}h1{font-size:26px}.volume input{width:52px}} 
 </style>
 </head>
-<body>
-<main>
+<body><main>
 <header><img src="cover.png" alt="Before Morning, the 20th edition — a melting porcelain coffee cup with a blue alpine landscape."></header>
-<section class="player" aria-label="Playlist">
-<iframe title="Deezer playlist — Before Morning" src="https://widget.deezer.com/widget/dark/playlist/16026666963" width="100%" height="350" frameborder="0" allowtransparency="true" allow="encrypted-media; clipboard-write"></iframe>
-</section>
-<footer><a href="https://www.deezer.com/playlist/16026666963" target="_blank" rel="noopener noreferrer">Listen on Deezer</a></footer>
-</main>
-</body>
-</html>
+<section class="player" aria-label="Audio player">
+<h1>Before Morning</h1><p class="subtitle">The 20th edition · Continuous mix</p>
+<audio id="audio" controls preload="metadata" src="before-morning-20.mp3" style="width:100%"></audio>
+<div id="custom" hidden>
+<div class="controls">
+<button class="play" id="play" type="button" aria-label="Play"><svg viewBox="0 0 32 32" aria-hidden="true"><path id="playIcon" fill="currentColor" d="M9 4 L28 16 L9 28 Z"/></svg></button>
+<div class="wave"><svg id="wave" viewBox="0 0 400 50" preserveAspectRatio="none" aria-hidden="true"></svg><input id="waveSeek" type="range" min="0" max="1000" value="0" aria-label="Seek using waveform"></div>
+<div class="timeline"><input class="seek" id="seek" type="range" min="0" max="1000" value="0" aria-label="Playback position"><div class="times"><span id="elapsed">0:00</span><span id="duration">--:--</span></div></div>
+</div>
+<p id="status" class="status" role="status" hidden></p>
+<div class="bottom"><a href="https://www.deezer.com/playlist/16026666963" target="_blank" rel="noopener noreferrer">Listen on Deezer ↗</a><div class="volume"><button id="mute" type="button" aria-label="Mute"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9z"/><path id="volumeIcon" d="M16 9a5 5 0 0 1 0 6M19 6a9 9 0 0 1 0 12"/></svg></button><input id="volume" type="range" min="0" max="1" step="0.01" value="1" aria-label="Volume"></div></div>
+</div>
+</section></main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),audio=$('audio'),play=$('play'),seek=$('seek'),waveSeek=$('waveSeek'),volume=$('volume'),mute=$('mute'),status=$('status');
+const bars=[];for(let i=0;i<160;i++){const r=document.createElementNS('http://www.w3.org/2000/svg','rect');const h=6+Math.abs(Math.sin(i*1.73)*Math.cos(i*.13)+Math.sin(i*.43)*.3)*34;r.setAttribute('x',i*2.5);r.setAttribute('y',25-h/2);r.setAttribute('width',1.4);r.setAttribute('height',h);r.setAttribute('rx',.5);r.setAttribute('fill','#164e87');r.setAttribute('opacity','.35');$('wave').appendChild(r);bars.push(r)}
+const format=t=>{if(!Number.isFinite(t))return '--:--';t=Math.floor(t);const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=String(t%60).padStart(2,'0');return h?h+':'+String(m).padStart(2,'0')+':'+s:m+':'+s};
+function update(){const valid=Number.isFinite(audio.duration)&&audio.duration>0,p=valid?audio.currentTime/audio.duration:0;seek.disabled=waveSeek.disabled=!valid;seek.value=waveSeek.value=Math.round(p*1000);$('elapsed').textContent=format(audio.currentTime);$('duration').textContent=format(audio.duration);bars.forEach((b,i)=>b.setAttribute('opacity',i/160<p?'1':'.35'))}
+function state(){const paused=audio.paused;play.setAttribute('aria-label',paused?'Play':'Pause');$('playIcon').setAttribute('d',paused?'M9 4 L28 16 L9 28 Z':'M7 5 H13 V27 H7 Z M19 5 H25 V27 H19 Z')}
+function message(s){status.textContent=s;status.hidden=!s}
+play.addEventListener('click',async()=>{if(audio.paused){try{await audio.play();message('')}catch(e){message('Playback could not start. Please try again.')}}else audio.pause()});
+for(const input of [seek,waveSeek])input.addEventListener('input',()=>{if(Number.isFinite(audio.duration)){audio.currentTime=audio.duration*Number(input.value)/1000;update()}});
+for(const event of ['loadedmetadata','durationchange','timeupdate','seeked','ended'])audio.addEventListener(event,update);
+for(const event of ['play','pause','ended'])audio.addEventListener(event,state);
+audio.addEventListener('error',()=>message('Audio could not be loaded. Check that the MP3 is available.'));
+volume.addEventListener('input',()=>{audio.volume=Number(volume.value);audio.muted=false});mute.addEventListener('click',()=>{audio.muted=!audio.muted});audio.addEventListener('volumechange',()=>{const silent=audio.muted||audio.volume===0;volume.value=audio.muted?0:audio.volume;mute.setAttribute('aria-label',silent?'Unmute':'Mute');$('volumeIcon').setAttribute('d',silent?'M16 9l6 6m0-6l-6 6':'M16 9a5 5 0 0 1 0 6M19 6a9 9 0 0 1 0 12')});
+// iOS may reserve volume control for the physical device buttons.
+update();state();audio.controls=false;audio.hidden=true;$('custom').hidden=false;
+})();
+</script></body></html>
